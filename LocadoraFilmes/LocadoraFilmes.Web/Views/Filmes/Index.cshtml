@@ -1,0 +1,45 @@
+@model IEnumerable<LocadoraFilmes.Domain.Entities.Filme>
+@{
+    ViewData["Title"] = "Filmes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Filmes</h2>
+    <a asp-action="Create" class="btn btn-success">+ Novo Filme</a>
+</div>
+
+@if (TempData["Sucesso"] is not null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Título</th>
+            <th>Gênero</th>
+            <th>Ano</th>
+            <th>Diária</th>
+            <th>Estoque</th>
+            <th class="text-end">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Titulo</td>
+                <td>@item.Genero?.Nome</td>
+                <td>@item.AnoLancamento</td>
+                <td>@item.ValorDiaria.ToString("C")</td>
+                <td>@item.EstoqueDisponivel</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

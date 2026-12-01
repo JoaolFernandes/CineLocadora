@@ -1,0 +1,27 @@
+@model LocadoraFilmes.Domain.Entities.Genero
+@{
+    ViewData["Title"] = "Excluir Gênero";
+}
+
+<h2>Excluir Gênero</h2>
+<hr />
+
+@if (TempData["Erro"] is not null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
+}
+
+<p>Tem certeza que deseja excluir o gênero <strong>@Model.Nome</strong>?</p>
+
+<dl class="row">
+    <dt class="col-sm-2">Descrição</dt>
+    <dd class="col-sm-10">@Model.Descricao</dd>
+    <dt class="col-sm-2">Ativo</dt>
+    <dd class="col-sm-10">@(Model.Ativo ? "Sim" : "Não")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
