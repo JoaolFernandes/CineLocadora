@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LocadoraFilmes.Application/LocadoraFilmes.Application.csproj" />
+  <Project Path="LocadoraFilmes.Domain/LocadoraFilmes.Domain.csproj" />
+  <Project Path="LocadoraFilmes.Infrastructure/LocadoraFilmes.Infrastructure.csproj" />
+  <Project Path="LocadoraFilmes.Web/LocadoraFilmes.Web.csproj" />
+</Solution>
