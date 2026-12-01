@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibrarySystem.ConsoleApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0840b563eaa6bff96c25c236c96444baa7bb530")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+10fef63c860c8055a353e3c6541e64d0ddb691bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibrarySystem.ConsoleApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibrarySystem.ConsoleApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
