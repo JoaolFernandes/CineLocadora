@@ -1,6 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/LibrarySystem.ConsoleApp/LibrarySystem.ConsoleApp.csproj" />
-    <Project Path="src/LibrarySystem.Domain/LibrarySystem.Domain.csproj" />
-  </Folder>
-</Solution>
