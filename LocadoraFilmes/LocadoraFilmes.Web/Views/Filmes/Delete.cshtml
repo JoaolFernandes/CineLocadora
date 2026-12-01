@@ -1,0 +1,26 @@
+@model LocadoraFilmes.Domain.Entities.Filme
+@{
+    ViewData["Title"] = "Excluir Filme";
+}
+
+<h2>Excluir Filme</h2>
+<hr />
+
+<p>Tem certeza que deseja excluir o filme <strong>@Model.Titulo</strong>?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Gênero</dt>
+    <dd class="col-sm-9">@Model.Genero?.Nome</dd>
+    <dt class="col-sm-3">Ano de Lançamento</dt>
+    <dd class="col-sm-9">@Model.AnoLancamento</dd>
+    <dt class="col-sm-3">Valor da Diária</dt>
+    <dd class="col-sm-9">@Model.ValorDiaria.ToString("C")</dd>
+    <dt class="col-sm-3">Estoque Disponível</dt>
+    <dd class="col-sm-9">@Model.EstoqueDisponivel</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

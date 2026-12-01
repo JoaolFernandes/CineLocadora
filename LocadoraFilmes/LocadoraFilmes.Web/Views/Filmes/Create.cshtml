@@ -1,0 +1,41 @@
+@model LocadoraFilmes.Domain.Entities.Filme
+@{
+    ViewData["Title"] = "Novo Filme";
+}
+
+<h2>Novo Filme</h2>
+<hr />
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label">Título</label>
+        <input asp-for="Titulo" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GeneroId" class="form-label">Gênero</label>
+        <select asp-for="GeneroId" asp-items="ViewBag.Generos" class="form-select" required>
+            <option value="">-- Selecione um gênero --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AnoLancamento" class="form-label">Ano de Lançamento</label>
+        <input asp-for="AnoLancamento" type="number" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ValorDiaria" class="form-label">Valor da Diária</label>
+        <input asp-for="ValorDiaria" type="number" step="0.01" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EstoqueDisponivel" class="form-label">Estoque Disponível</label>
+        <input asp-for="EstoqueDisponivel" type="number" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
