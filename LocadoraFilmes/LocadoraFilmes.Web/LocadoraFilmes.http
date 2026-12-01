@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:5000
+
+### 1. Listar todos os filmes
+GET {{baseUrl}}/api/filmes
+Accept: application/json
+
+###
+
+### 2. Buscar filme por ID
+GET {{baseUrl}}/api/filmes/1
+Accept: application/json
+
+###
+
+### 3. Criar um novo filme (cadastre antes um Gênero com Id 1 pela interface MVC)
+POST {{baseUrl}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Interestelar",
+  "anoLancamento": 2014,
+  "valorDiaria": 12.50,
+  "estoqueDisponivel": 5,
+  "generoId": 1
+}
+
+###
+
+### 4. Testar regra de negócio (deve retornar 400 Bad Request - diária inválida)
+POST {{baseUrl}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme Inválido",
+  "anoLancamento": 2024,
+  "valorDiaria": 0,
+  "estoqueDisponivel": 2,
+  "generoId": 1
+}
+
+###
+
+### 5. Atualizar um filme existente
+PUT {{baseUrl}}/api/filmes/1
+Content-Type: application/json
+
+{
+  "titulo": "Interestelar (Edição Especial)",
+  "anoLancamento": 2014,
+  "valorDiaria": 15.00,
+  "estoqueDisponivel": 8,
+  "generoId": 1
+}
+
+###
+
+### 6. Remover um filme
+DELETE {{baseUrl}}/api/filmes/1
