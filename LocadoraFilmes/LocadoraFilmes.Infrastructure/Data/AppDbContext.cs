@@ -9,8 +9,8 @@ public class AppDbContext : DbContext
     {
     }
 
-    public DbSet<Genero> Generos { get; set; }
-    public DbSet<Filme> Filmes { get; set; }
+    public DbSet<Genero> Generos => Set<Genero>();
+    public DbSet<Filme> Filmes => Set<Filme>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,41 +20,26 @@ public class AppDbContext : DbContext
         {
             entity.ToTable("Generos");
             entity.HasKey(g => g.Id);
-
-            entity.Property(g => g.Nome)
-                .IsRequired()
-                .HasMaxLength(100);
-
-            entity.Property(g => g.Descricao)
-                .HasMaxLength(500);
-
-            entity.Property(g => g.Ativo)
-                .IsRequired();
+            entity.Property(g => g.Nome).IsRequired().HasMaxLength(100);
+            entity.Property(g => g.Descricao).HasMaxLength(500);
+            entity.Property(g => g.Ativo).IsRequired();
+            entity.Property(g => g.AtualizadoEm).IsRequired();
         });
 
         modelBuilder.Entity<Filme>(entity =>
         {
             entity.ToTable("Filmes");
             entity.HasKey(f => f.Id);
-
-            entity.Property(f => f.Titulo)
-                .IsRequired()
-                .HasMaxLength(150);
-
-            entity.Property(f => f.AnoLancamento)
-                .IsRequired();
-
-            entity.Property(f => f.ValorDiaria)
-                .HasPrecision(10, 2)
-                .IsRequired();
-
-            entity.Property(f => f.EstoqueDisponivel)
-                .IsRequired();
+            entity.Property(f => f.Titulo).IsRequired().HasMaxLength(150);
+            entity.Property(f => f.AnoLancamento).IsRequired();
+            entity.Property(f => f.ValorDiaria).HasPrecision(10, 2).IsRequired();
+            entity.Property(f => f.EstoqueDisponivel).IsRequired();
+            entity.Property(f => f.AtualizadoEm).IsRequired();
 
             entity.HasOne(f => f.Genero)
-                .WithMany(g => g.Filmes)
-                .HasForeignKey(f => f.GeneroId)
-                .OnDelete(DeleteBehavior.Restrict);
+                  .WithMany(g => g.Filmes)
+                  .HasForeignKey(f => f.GeneroId)
+                  .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

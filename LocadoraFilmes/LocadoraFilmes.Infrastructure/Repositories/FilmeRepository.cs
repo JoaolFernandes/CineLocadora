@@ -5,52 +5,49 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LocadoraFilmes.Infrastructure.Repositories;
 
-public class GeneroRepository : IGeneroRepository
+public class FilmeRepository : IFilmeRepository
 {
     private readonly AppDbContext _context;
 
-    public GeneroRepository(AppDbContext context)
+    public FilmeRepository(AppDbContext context)
     {
         _context = context;
     }
 
-    public async Task<IEnumerable<Genero>> ListarTodosAsync()
+    public async Task<IEnumerable<Filme>> ListarTodosAsync()
     {
-        return await _context.Generos
-            .OrderBy(g => g.Nome)
+        return await _context.Filmes
+            .Include(f => f.Genero)
+            .OrderByDescending(f => f.AtualizadoEm)
+            .ThenByDescending(f => f.Id)
             .ToListAsync();
     }
 
-    public async Task<Genero?> BuscarPorIdAsync(int id)
-    {
-        return await _context.Generos
-            .FirstOrDefaultAsync(g => g.Id == id);
-    }
-
-    public async Task<bool> PossuiFilmesVinculadosAsync(int generoId)
+    public async Task<Filme?> BuscarPorIdAsync(int id)
     {
         return await _context.Filmes
-            .AnyAsync(f => f.GeneroId == generoId);
+            .Include(f => f.Genero)
+            .FirstOrDefaultAsync(f => f.Id == id);
     }
 
-    public async Task AdicionarAsync(Genero genero)
+    public async Task AdicionarAsync(Filme filme)
     {
-        await _context.Generos.AddAsync(genero);
+        await _context.Filmes.AddAsync(filme);
         await _context.SaveChangesAsync();
     }
 
-    public async Task AtualizarAsync(Genero genero)
+    public async Task AtualizarAsync(Filme filme)
     {
-        _context.Generos.Update(genero);
+        _context.Filmes.Update(filme);
         await _context.SaveChangesAsync();
     }
 
     public async Task RemoverAsync(int id)
     {
-        var genero = await _context.Generos.FindAsync(id);
-        if (genero is not null)
+        var filme = await _context.Filmes.FindAsync(id);
+        if (filme is not null)
         {
-            _context.Generos.Remove(genero);
+            _context.Filmes.Remove(filme);
             await _context.SaveChangesAsync();
         }
     }

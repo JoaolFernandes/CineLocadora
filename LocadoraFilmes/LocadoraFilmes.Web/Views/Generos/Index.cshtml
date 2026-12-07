@@ -3,39 +3,147 @@
     ViewData["Title"] = "Gêneros";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Gêneros</h2>
-    <a asp-action="Create" class="btn btn-primary">+ Novo Gênero</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-bookmarks-fill me-2" style="color: #D4FF24;"></i>Gêneros</h2>
+        <small style="color: #94A3B8;">Categorias disponíveis para classificação do catálogo</small>
+    </div>
+    <a asp-action="Create" class="btn btn-lime">
+        <i class="bi bi-plus-lg me-1"></i>Novo Gênero
+    </a>
 </div>
 
 @if (TempData["Sucesso"] is not null)
 {
-    <div class="alert alert-success">@TempData["Sucesso"]</div>
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Sucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
 }
 
-<table class="table table-striped table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>Id</th>
-            <th>Nome</th>
-            <th>Descrição</th>
-            <th>Ativo</th>
-            <th class="text-end">Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Id</td>
-                <td>@item.Nome</td>
-                <td>@item.Descricao</td>
-                <td>@(item.Ativo ? "Sim" : "Não")</td>
-                <td class="text-end">
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (Model.Any())
+{
+    <div class="card-modern p-3 mb-3">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text border-0" style="background-color: #111827; color: #D4FF24;">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="buscaGeneros" class="form-control border-0"
+                           placeholder="Pesquisar gênero por nome ou descrição..." autocomplete="off" />
+                    <button type="button" id="limparBuscaGeneros" class="btn btn-outline-secondary d-none" title="Limpar pesquisa">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <small id="contadorGeneros" style="color: #94A3B8;">Exibindo @Model.Count() gênero(s)</small>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card-modern overflow-hidden">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5" style="color: #94A3B8;">
+            <i class="bi bi-bookmarks fs-1 d-block mb-2 opacity-50"></i>
+            <p class="mb-3">Nenhum gênero cadastrado ainda.</p>
+            <a asp-action="Create" class="btn btn-lime btn-sm">Cadastrar primeiro gênero</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-modern mb-0" id="tabelaGeneros">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Status</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="linha-genero">
+                            <td class="fw-semibold" style="color: #94A3B8;">@item.Id</td>
+                            <td class="fw-semibold text-white">@item.Nome</td>
+                            <td style="color: #94A3B8;">@item.Descricao</td>
+                            <td>
+                                @if (item.Ativo)
+                                {
+                                    <span class="badge rounded-pill badge-estoque-ok px-3 py-2">
+                                        <i class="bi bi-check-circle me-1"></i>Ativo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill bg-secondary bg-opacity-25 text-light px-3 py-2">
+                                        <i class="bi bi-dash-circle me-1"></i>Inativo
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Excluir">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                    <tr id="semResultadosGeneros" class="d-none">
+                        <td colspan="5" class="text-center py-4" style="color: #94A3B8;">
+                            <i class="bi bi-search me-2"></i>Nenhum gênero encontrado para essa pesquisa.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById('buscaGeneros');
+            if (!input) return;
+
+            const btnLimpar = document.getElementById('limparBuscaGeneros');
+            const contador = document.getElementById('contadorGeneros');
+            const linhas = Array.from(document.querySelectorAll('.linha-genero'));
+            const linhaVazia = document.getElementById('semResultadosGeneros');
+
+            const normalizar = (texto) =>
+                (texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            function filtrar() {
+                const termo = normalizar(input.value.trim());
+                btnLimpar.classList.toggle('d-none', termo.length === 0);
+
+                let visiveis = 0;
+                linhas.forEach(linha => {
+                    const textoLinha = normalizar(linha.innerText);
+                    const corresponde = textoLinha.includes(termo);
+                    linha.classList.toggle('d-none', !corresponde);
+                    if (corresponde) visiveis++;
+                });
+
+                linhaVazia.classList.toggle('d-none', visiveis > 0);
+                contador.textContent = `Exibindo ${visiveis} de ${linhas.length} gênero(s)`;
+            }
+
+            input.addEventListener('input', filtrar);
+            btnLimpar.addEventListener('click', () => {
+                input.value = '';
+                filtrar();
+                input.focus();
+            });
+        })();
+    </script>
+}

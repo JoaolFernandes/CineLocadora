@@ -29,12 +29,14 @@ public class FilmeService : IFilmeService
     public async Task AdicionarAsync(Filme filme)
     {
         await ValidarFilmeAsync(filme);
+        filme.AtualizadoEm = DateTime.UtcNow;
         await _filmeRepository.AdicionarAsync(filme);
     }
 
     public async Task AtualizarAsync(Filme filme)
     {
         await ValidarFilmeAsync(filme);
+        filme.AtualizadoEm = DateTime.UtcNow;
         await _filmeRepository.AtualizarAsync(filme);
     }
 
@@ -46,31 +48,20 @@ public class FilmeService : IFilmeService
     private async Task ValidarFilmeAsync(Filme filme)
     {
         if (string.IsNullOrWhiteSpace(filme.Titulo))
-        {
             throw new RegraNegocioException("O título do filme é obrigatório.");
-        }
 
         if (filme.ValorDiaria <= 0)
-        {
             throw new RegraNegocioException("O valor da diária deve ser maior que zero.");
-        }
 
         if (filme.EstoqueDisponivel < 0)
-        {
             throw new RegraNegocioException("O estoque disponível não pode ser negativo.");
-        }
 
         var anoAtual = DateTime.Now.Year;
         if (filme.AnoLancamento < 1888 || filme.AnoLancamento > anoAtual)
-        {
-            throw new RegraNegocioException(
-                $"O ano de lançamento deve estar entre 1888 e {anoAtual}.");
-        }
+            throw new RegraNegocioException($"O ano de lançamento deve estar entre 1888 e {anoAtual}.");
 
         var genero = await _generoRepository.BuscarPorIdAsync(filme.GeneroId);
         if (genero is null)
-        {
             throw new RegraNegocioException("O gênero selecionado não existe.");
-        }
     }
 }

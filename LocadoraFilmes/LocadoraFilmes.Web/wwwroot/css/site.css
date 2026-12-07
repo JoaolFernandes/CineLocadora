@@ -1,31 +1,194 @@
-html {
-  font-size: 14px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --midnight-black: #030407;
+    --surface-dark: #0B101B;
+    --surface-elevated: #111827;
+    --border-dark: #1E293B;
+    --cobalt-blue: #1558C9;
+    --cobalt-hover: #1D68E8;
+    --acid-lime: #D4FF24;
+    --acid-lime-hover: #C2EE10;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--midnight-black);
+    color: var(--text-main);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Navbar */
+.navbar-custom {
+    background-color: rgba(3, 4, 7, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-dark);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-custom .nav-link {
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: var(--acid-lime) !important;
+}
+
+/* Botões */
+.btn-lime {
+    background-color: var(--acid-lime);
+    border-color: var(--acid-lime);
+    color: var(--midnight-black);
+    font-weight: 700;
+}
+
+.btn-lime:hover {
+    background-color: var(--acid-lime-hover);
+    border-color: var(--acid-lime-hover);
+    color: var(--midnight-black);
+}
+
+.btn-cobalt {
+    background-color: var(--cobalt-blue);
+    border-color: var(--cobalt-blue);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.btn-cobalt:hover {
+    background-color: var(--cobalt-hover);
+    border-color: var(--cobalt-hover);
+    color: #FFFFFF;
+}
+
+.btn-outline-lime {
+    color: var(--acid-lime);
+    border-color: var(--acid-lime);
+    font-weight: 600;
+}
+
+.btn-outline-lime:hover {
+    background-color: var(--acid-lime);
+    border-color: var(--acid-lime);
+    color: var(--midnight-black);
+}
+
+.btn-outline-cobalt {
+    color: #60A5FA;
+    border-color: var(--cobalt-blue);
+    font-weight: 600;
+}
+
+.btn-outline-cobalt:hover {
+    background-color: var(--cobalt-blue);
+    border-color: var(--cobalt-blue);
+    color: #FFFFFF;
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: radial-gradient(circle at 80% 30%, rgba(21, 88, 201, 0.45) 0%, rgba(3, 4, 7, 0.95) 65%),
+                linear-gradient(135deg, #071226 0%, var(--midnight-black) 100%);
+    border: 1px solid rgba(21, 88, 201, 0.4);
+    color: #FFFFFF;
+    border-radius: 1.25rem;
+    padding: 3.75rem 2rem;
+}
+
+.hero-badge {
+    background-color: rgba(212, 255, 36, 0.12);
+    color: var(--acid-lime);
+    border: 1px solid rgba(212, 255, 36, 0.35);
+    font-weight: 600;
+}
+
+/* Cards sem faixa superior */
+.card-modern {
+    background-color: var(--surface-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 1rem;
+    color: var(--text-main);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    border-color: var(--cobalt-blue);
+    box-shadow: 0 12px 28px rgba(21, 88, 201, 0.2);
+}
+
+.icon-pill {
+    width: 52px;
+    height: 52px;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(21, 88, 201, 0.18);
+    border: 1px solid rgba(21, 88, 201, 0.35);
+    color: var(--acid-lime);
+    font-size: 1.45rem;
+}
+
+/* Tabelas */
+.table-modern {
+    color: var(--text-main);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-main);
+}
+
+.table-modern thead th {
+    background-color: var(--surface-elevated);
+    color: var(--acid-lime);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border-dark);
+    padding: 0.95rem 1rem;
+}
+
+.table-modern tbody td {
+    padding: 0.95rem 1rem;
+    vertical-align: middle;
+    border-color: var(--border-dark);
+}
+
+.table-modern tbody tr:hover {
+    background-color: rgba(21, 88, 201, 0.1);
+}
+
+.badge-genero {
+    background-color: rgba(21, 88, 201, 0.22);
+    color: #93C5FD;
+    border: 1px solid rgba(21, 88, 201, 0.45);
+}
+
+.badge-estoque-ok {
+    background-color: rgba(212, 255, 36, 0.14);
+    color: var(--acid-lime);
+    border: 1px solid rgba(212, 255, 36, 0.35);
+}
+
+/* Formulários no modo escuro */
+.form-control, .form-select {
+    background-color: var(--surface-elevated);
+    border-color: var(--border-dark);
+    color: var(--text-main);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--surface-elevated);
+    border-color: var(--cobalt-blue);
+    color: var(--text-main);
+    box-shadow: 0 0 0 0.2rem rgba(21, 88, 201, 0.25);
+}
+
+.footer-custom {
+    background-color: var(--midnight-black);
+    border-top: 1px solid var(--border-dark);
+    color: var(--text-muted);
 }

@@ -5,49 +5,52 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LocadoraFilmes.Infrastructure.Repositories;
 
-public class FilmeRepository : IFilmeRepository
+public class GeneroRepository : IGeneroRepository
 {
     private readonly AppDbContext _context;
 
-    public FilmeRepository(AppDbContext context)
+    public GeneroRepository(AppDbContext context)
     {
         _context = context;
     }
 
-    public async Task<IEnumerable<Filme>> ListarTodosAsync()
+    public async Task<IEnumerable<Genero>> ListarTodosAsync()
     {
-        return await _context.Filmes
-            .Include(f => f.Genero)
-            .OrderBy(f => f.Titulo)
+        return await _context.Generos
+            .OrderByDescending(g => g.AtualizadoEm)
+            .ThenByDescending(g => g.Id)
             .ToListAsync();
     }
 
-    public async Task<Filme?> BuscarPorIdAsync(int id)
+    public async Task<Genero?> BuscarPorIdAsync(int id)
     {
-        return await _context.Filmes
-            .Include(f => f.Genero)
-            .FirstOrDefaultAsync(f => f.Id == id);
+        return await _context.Generos.FindAsync(id);
     }
 
-    public async Task AdicionarAsync(Filme filme)
+    public async Task AdicionarAsync(Genero genero)
     {
-        await _context.Filmes.AddAsync(filme);
+        await _context.Generos.AddAsync(genero);
         await _context.SaveChangesAsync();
     }
 
-    public async Task AtualizarAsync(Filme filme)
+    public async Task AtualizarAsync(Genero genero)
     {
-        _context.Filmes.Update(filme);
+        _context.Generos.Update(genero);
         await _context.SaveChangesAsync();
     }
 
     public async Task RemoverAsync(int id)
     {
-        var filme = await _context.Filmes.FindAsync(id);
-        if (filme is not null)
+        var genero = await _context.Generos.FindAsync(id);
+        if (genero is not null)
         {
-            _context.Filmes.Remove(filme);
+            _context.Generos.Remove(genero);
             await _context.SaveChangesAsync();
         }
+    }
+
+    public async Task<bool> PossuiFilmesVinculadosAsync(int generoId)
+    {
+        return await _context.Filmes.AnyAsync(f => f.GeneroId == generoId);
     }
 }

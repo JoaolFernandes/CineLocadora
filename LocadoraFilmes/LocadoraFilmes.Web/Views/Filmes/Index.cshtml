@@ -1,45 +1,159 @@
+@using System.Globalization
 @model IEnumerable<LocadoraFilmes.Domain.Entities.Filme>
 @{
     ViewData["Title"] = "Filmes";
+    var ptBr = new CultureInfo("pt-BR");
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Filmes</h2>
-    <a asp-action="Create" class="btn btn-success">+ Novo Filme</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+    <h2 class="fw-bold mb-0"><i class="bi bi-camera-reels me-2" style="color: #D4FF24;"></i>Catálogo de Filmes</h2>    
+        <small style="color: #94A3B8;">Controle de títulos, valores de diária e estoque disponível</small>
+    </div>
+    <a asp-action="Create" class="btn btn-lime">
+        <i class="bi bi-plus-lg me-1"></i>Novo Filme
+    </a>
 </div>
 
 @if (TempData["Sucesso"] is not null)
 {
-    <div class="alert alert-success">@TempData["Sucesso"]</div>
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Sucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
 }
 
-<table class="table table-striped table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>Id</th>
-            <th>Título</th>
-            <th>Gênero</th>
-            <th>Ano</th>
-            <th>Diária</th>
-            <th>Estoque</th>
-            <th class="text-end">Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Id</td>
-                <td>@item.Titulo</td>
-                <td>@item.Genero?.Nome</td>
-                <td>@item.AnoLancamento</td>
-                <td>@item.ValorDiaria.ToString("C")</td>
-                <td>@item.EstoqueDisponivel</td>
-                <td class="text-end">
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (Model.Any())
+{
+    <div class="card-modern p-3 mb-3">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text border-0" style="background-color: #111827; color: #D4FF24;">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="buscaFilmes" class="form-control border-0"
+                           placeholder="Pesquisar filme por título, gênero ou ano (ex: Matrix, Ação, 2026)..." autocomplete="off" />
+                    <button type="button" id="limparBuscaFilmes" class="btn btn-outline-secondary d-none" title="Limpar pesquisa">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <small id="contadorFilmes" style="color: #94A3B8;">Exibindo @Model.Count() filme(s)</small>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card-modern overflow-hidden">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5" style="color: #94A3B8;">
+            <i class="bi bi-film fs-1 d-block mb-2 opacity-50"></i>
+            <p class="mb-3">Nenhum filme cadastrado no catálogo.</p>
+            <a asp-action="Create" class="btn btn-lime btn-sm">Cadastrar primeiro filme</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-modern mb-0" id="tabelaFilmes">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Gênero</th>
+                        <th>Ano</th>
+                        <th>Diária</th>
+                        <th>Estoque</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="linha-filme">
+                            <td class="fw-semibold" style="color: #94A3B8;">@item.Id</td>
+                            <td class="fw-semibold text-white">@item.Titulo</td>
+                            <td>
+                                <span class="badge rounded-pill badge-genero px-3 py-2">
+                                    @item.Genero?.Nome
+                                </span>
+                            </td>
+                            <td style="color: #94A3B8;">@item.AnoLancamento</td>
+                            <td class="fw-semibold text-white">@item.ValorDiaria.ToString("C", ptBr)</td>
+                            <td>
+                                @if (item.EstoqueDisponivel > 0)
+                                {
+                                    <span class="badge rounded-pill badge-estoque-ok px-3 py-2">
+                                        @item.EstoqueDisponivel un.
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill bg-danger bg-opacity-25 text-danger px-3 py-2">
+                                        Esgotado
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Excluir">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                    <tr id="semResultadosFilmes" class="d-none">
+                        <td colspan="7" class="text-center py-4" style="color: #94A3B8;">
+                            <i class="bi bi-search me-2"></i>Nenhum filme encontrado para essa pesquisa.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById('buscaFilmes');
+            if (!input) return;
+
+            const btnLimpar = document.getElementById('limparBuscaFilmes');
+            const contador = document.getElementById('contadorFilmes');
+            const linhas = Array.from(document.querySelectorAll('.linha-filme'));
+            const linhaVazia = document.getElementById('semResultadosFilmes');
+
+            const normalizar = (texto) =>
+                (texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            function filtrar() {
+                const termo = normalizar(input.value.trim());
+                btnLimpar.classList.toggle('d-none', termo.length === 0);
+
+                let visiveis = 0;
+                linhas.forEach(linha => {
+                    const textoLinha = normalizar(linha.innerText);
+                    const corresponde = textoLinha.includes(termo);
+                    linha.classList.toggle('d-none', !corresponde);
+                    if (corresponde) visiveis++;
+                });
+
+                linhaVazia.classList.toggle('d-none', visiveis > 0);
+                contador.textContent = `Exibindo ${visiveis} de ${linhas.length} filme(s)`;
+            }
+
+            input.addEventListener('input', filtrar);
+            btnLimpar.addEventListener('click', () => {
+                input.value = '';
+                filtrar();
+                input.focus();
+            });
+        })();
+    </script>
+}

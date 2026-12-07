@@ -2,12 +2,80 @@
     ViewData["Title"] = "Início";
 }
 
-<div class="text-center py-5">
-    <h1 class="display-5 fw-bold">Locadora de Filmes</h1>
-    <p class="lead text-muted mb-4">Gerenciamento de Gêneros e Catálogo de Filmes (.NET 10 + PostgreSQL)</p>
-    <div class="d-flex justify-content-center gap-3">
-        <a asp-controller="Generos" asp-action="Index" class="btn btn-primary btn-lg">Gerenciar Gêneros</a>
-        <a asp-controller="Filmes" asp-action="Index" class="btn btn-success btn-lg">Gerenciar Filmes</a>
-        <a href="/swagger" target="_blank" class="btn btn-outline-dark btn-lg">Abrir Swagger API</a>
+<div class="hero-banner text-center mb-5 shadow-lg">
+    <span class="badge hero-badge px-3 py-2 rounded-pill mb-3">
+        <i class="bi bi-lightning-charge-fill me-1"></i> Os maiores sucessos e lançamentos do cinema em um só lugar
+    </span>
+    <h1 class="display-5 fw-bold mb-3">Catálogo CineLocadora</h1>
+    <p class="lead mx-auto mb-4" style="max-width: 620px; color: #CBD5E1;">
+        Gerencie gêneros, controle o estoque de filmes e valores de diária.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a asp-controller="Filmes" asp-action="Index" class="btn btn-lime btn-lg px-4">
+            <i class="bi bi-camera-reels me-2"></i>Ver Catálogo de Filmes
+        </a>
+        <a asp-controller="Generos" asp-action="Index" class="btn btn-cobalt btn-lg px-4">
+            <i class="bi bi-bookmarks-fill me-2"></i>Gerenciar Gêneros
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card-modern card-hover p-4 h-100 d-flex flex-column">
+            <div class="icon-pill mb-3">
+                <i class="bi bi-bookmarks-fill"></i>
+            </div>
+            <h5 class="fw-bold">Gêneros</h5>
+            <p class="small flex-grow-1" style="color: #94A3B8;">
+                Cadastre e organize categorias de filmes com proteção automática contra exclusão de gêneros vinculados.
+            </p>
+            <a asp-controller="Generos" asp-action="Index" class="btn btn-sm btn-outline-lime align-self-start">
+                Acessar Gêneros <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-modern card-hover p-4 h-100 d-flex flex-column">
+            <div class="icon-pill mb-3">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 38V10a2 2 0 0 1 2-2h44a2 2 0 0 1 2 2v28" />
+                    <circle cx="32" cy="21" r="8" />
+                    <polygon points="30 17.5 36 21 30 24.5 30 17.5" fill="currentColor" stroke="none" />
+                    <path d="M18 25l-2-6h-4" />
+                    <path d="M11 31h16l-1 4H12z" />
+                    <path d="M13 35l2 23h10l2-23" />
+                    <circle cx="20" cy="45" r="4" />
+                    <line x1="17.2" y1="42.2" x2="22.8" y2="47.8" />
+                    <path d="M31 43h22c0 9-5 15-11 15s-11-6-11-15z" />
+                    <path d="M32 43c-1-3 2-6 5-5 1-3 6-4 8-1 3-1 6 1 6 4 2 0 3 2 2 2" />
+                    <circle cx="51" cy="30" r="3" />
+                    <line x1="6" y1="58" x2="58" y2="58" />
+                </svg>
+            </div>
+            <h5 class="fw-bold">Catálogo de Filmes</h5>
+            <p class="small flex-grow-1" style="color: #94A3B8;">
+                Controle títulos, ano de lançamento, valor da diária e estoque disponível com validações de negócio.
+            </p>
+            <a asp-controller="Filmes" asp-action="Index" class="btn btn-sm btn-outline-lime align-self-start">
+                Acessar Filmes <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-modern card-hover p-4 h-100 d-flex flex-column">
+            <div class="icon-pill mb-3">
+                <i class="bi bi-terminal-fill"></i>
+            </div>
+            <h5 class="fw-bold">API REST &amp; Swagger</h5>
+            <p class="small flex-grow-1" style="color: #94A3B8;">
+                Explore e teste os endpoints <code style="color: #D4FF24;">/api/filmes</code> (GET, POST, PUT, DELETE) com documentação interativa.
+            </p>
+            <a href="/swagger" target="_blank" class="btn btn-sm btn-outline-cobalt align-self-start">
+                Abrir Swagger <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+        </div>
     </div>
 </div>

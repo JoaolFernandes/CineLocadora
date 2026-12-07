@@ -1,47 +1,77 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - LocadoraFilmes.Web</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - CineLocadora</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/LocadoraFilmes.Web.styles.css" asp-append-version="true" />
 </head>
+<body class="d-flex flex-column min-vh-100">
+    @{
+        var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    }
 
-<body>
     <header>
-        <ul class="navbar-nav flex-grow-1">
-            <li class="nav-item">
-                <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Início</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link text-dark" asp-controller="Generos" asp-action="Index">Gêneros</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link text-dark" asp-controller="Filmes" asp-action="Index">Filmes</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link text-primary fw-semibold" href="/swagger" target="_blank">Swagger (API)</a>
-            </li>
-        </ul>
-        <div class="container">
-            <main role="main" class="pb-3">
-                @RenderBody()
-            </main>
-        </div>
-
-        <footer class="border-top footer text-muted">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
             <div class="container">
-                &copy; 2026 - LocadoraFilmes.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-white me-4" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.png" alt="CineLocadora" width="34" height="34" class="rounded-2 object-fit-cover"
+                         onerror="this.style.display='none'" />
+                    <span>Cine<span style="color: #D4FF24;">Locadora</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                        aria-controls="navbarMain" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between w-100" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link @(controllerAtual == "Home" ? "active fw-semibold" : "")"
+                               asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-grid-1x2-fill me-1"></i>Início
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controllerAtual == "Generos" ? "active fw-semibold" : "")"
+                               asp-controller="Generos" asp-action="Index">
+                                <i class="bi bi-bookmarks-fill me-1"></i>Gêneros
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controllerAtual == "Filmes" ? "active fw-semibold" : "")"
+                               asp-controller="Filmes" asp-action="Index">
+                                <i class="bi bi-camera-reels me-1"></i>Filmes
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex ms-lg-auto mt-2 mt-lg-0">
+                        <a class="btn btn-outline-lime btn-sm d-flex align-items-center gap-2" href="/swagger" target="_blank">
+                            <i class="bi bi-terminal-fill"></i>
+                            <span>Swagger API</span>
+                        </a>
+                    </div>
+                </div>
             </div>
-        </footer>
-        <script src="~/lib/jquery/dist/jquery.min.js"></script>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="~/js/site.js" asp-append-version="true"></script>
-        @await RenderSectionAsync("Scripts", required: false)
-    </body>
+        </nav>
+    </header>
 
+    <main class="container py-4 flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-custom py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+            <span>&copy; 2026 CineLocadora</span>
+            <span style="color: #64748B;">Catálogo &amp; Gestão de Filmes</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
 </html>
+    
