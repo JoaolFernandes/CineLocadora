@@ -79,49 +79,137 @@ A solução está organizada seguindo os princípios de separação de responsab
 
 ## 4. Exemplos de Requisição JSON (API REST)
 
-A API REST expõe os recursos de filmes na rota base `/api/filmes` (`GET`, `POST`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}`).
+A API REST expõe os recursos de filmes na rota base `/api/filmes` (`GET`, `GET /{id}`, `POST`, `PUT /{id}` e `DELETE /{id}`) para testes via **Swagger**, **Postman** ou arquivo **`.http`**.
 
-### `POST /api/filmes` — Cadastrar Novo Filme
-Cria um novo registro de filme vinculado a um `generoId` existente (ex.: `1` = Ação, `2` = Ficção Científica, `3` = Drama).
+### 4.1. `GET /api/filmes` — Listar Todos os Filmes
+Retorna a lista completa de filmes cadastrados no catálogo (`200 OK`).
 
-```json
-{
-  "titulo": "Interestelar",
-  "generoId": 2,
-  "anoLancamento": 2014,
-  "valorDiaria": 16.50,
-  "estoqueDisponivel": 8
-}
-```
+* **Requisição:**
+  ```http
+  GET http://localhost:5186/api/filmes
+  Accept: application/json
+  ```
 
-### `PUT /api/filmes/{id}` — Atualizar Filme Existente
-Atualiza os dados de um filme já cadastrado (exemplo atualizando o filme de `id: 100` na rota `PUT /api/filmes/100`).
+* **Exemplo de Resposta (`200 OK`):**
+  ```json
+  [
+    {
+      "id": 100,
+      "titulo": "Encontros e Despedidas 2026",
+      "generoId": 8,
+      "anoLancamento": 2026,
+      "valorDiaria": 14.50,
+      "estoqueDisponivel": 5
+    },
+    {
+      "id": 99,
+      "titulo": "O Exorcista: Enganos",
+      "generoId": 7,
+      "anoLancamento": 2026,
+      "valorDiaria": 15.50,
+      "estoqueDisponivel": 4
+    }
+  ]
+  ```
 
-```json
-{
-  "id": 100,
-  "titulo": "Encontros e Despedidas 2026 (Edição Especial)",
-  "generoId": 8,
-  "anoLancamento": 2026,
-  "valorDiaria": 18.90,
-  "estoqueDisponivel": 12
-}
-```
+---
 
-### Exemplo de Arquivo `.http` (VS Code / Visual Studio)
+### 4.2. `GET /api/filmes/{id}` — Buscar Filme por ID
+Consulta os dados de um filme específico pelo seu identificador (`200 OK` ou `404 Not Found` caso o ID não exista).
+
+* **Requisição:**
+  ```http
+  GET http://localhost:5186/api/filmes/100
+  Accept: application/json
+  ```
+
+* **Exemplo de Resposta (`200 OK`):**
+  ```json
+  {
+    "id": 100,
+    "titulo": "Encontros e Despedidas 2026",
+    "generoId": 8,
+    "anoLancamento": 2026,
+    "valorDiaria": 14.50,
+    "estoqueDisponivel": 5
+  }
+  ```
+
+---
+
+### 4.3. `POST /api/filmes` — Cadastrar Novo Filme
+Cria um novo filme no banco de dados vinculado a um `generoId` ativo (`1` = Ação, `2` = Ficção Científica, `3` = Drama, `4` = Animação, `5` = Suspense, `6` = Comédia, `7` = Terror, `8` = Romance).
+
+* **Payload JSON (`POST http://localhost:5186/api/filmes`):**
+  ```json
+  {
+    "titulo": "Interestelar",
+    "generoId": 2,
+    "anoLancamento": 2014,
+    "valorDiaria": 16.50,
+    "estoqueDisponivel": 8
+  }
+  ```
+
+* **Exemplo de Resposta (`201 Created`):**
+  ```json
+  {
+    "id": 101,
+    "titulo": "Interestelar",
+    "generoId": 2,
+    "anoLancamento": 2014,
+    "valorDiaria": 16.50,
+    "estoqueDisponivel": 8
+  }
+  ```
+
+---
+
+### 4.4. `PUT /api/filmes/{id}` — Atualizar Filme Existente
+Atualiza todos os campos de um filme já cadastrado (neste exemplo, alterando o registro de `id: 100`).
+
+* **Payload JSON (`PUT http://localhost:5186/api/filmes/100`):**
+  ```json
+  {
+    "id": 100,
+    "titulo": "Encontros e Despedidas 2026 (Edição Especial)",
+    "generoId": 8,
+    "anoLancamento": 2026,
+    "valorDiaria": 18.90,
+    "estoqueDisponivel": 12
+  }
+  ```
+
+* **Resposta Esperada:** `204 No Content` (ou `200 OK` com o objeto atualizado).
+
+---
+
+### 4.5. `DELETE /api/filmes/{id}` — Excluir Filme
+Remove permanentemente o filme informado pela rota.
+
+* **Requisição:**
+  ```http
+  DELETE http://localhost:5186/api/filmes/101
+  ```
+
+* **Resposta Esperada:** `204 No Content` (ou `200 OK`).
+
+---
+
+### 4.6. Arquivo `.http` Completo (VS Code / Visual Studio)
 
 ```http
 @baseUrl = http://localhost:5186
 
-### Listar todos os filmes
+### 1. GET - Listar todos os filmes
 GET {{baseUrl}}/api/filmes
 Accept: application/json
 
-### Buscar filme por ID
+### 2. GET - Buscar filme por ID
 GET {{baseUrl}}/api/filmes/100
 Accept: application/json
 
-### Criar um novo filme (POST)
+### 3. POST - Cadastrar novo filme
 POST {{baseUrl}}/api/filmes
 Content-Type: application/json
 
@@ -133,7 +221,7 @@ Content-Type: application/json
   "estoqueDisponivel": 8
 }
 
-### Atualizar um filme existente (PUT)
+### 4. PUT - Atualizar filme existente
 PUT {{baseUrl}}/api/filmes/100
 Content-Type: application/json
 
@@ -146,8 +234,8 @@ Content-Type: application/json
   "estoqueDisponivel": 12
 }
 
-### Excluir um filme (DELETE)
-DELETE {{baseUrl}}/api/filmes/100
+### 5. DELETE - Excluir filme
+DELETE {{baseUrl}}/api/filmes/101
 ```
 
 ---
