@@ -6,6 +6,7 @@ Aplicação web completa desenvolvida em **C# / .NET 10** com arquitetura em **4
 
 ## 1. Identificação
 
+* **Instituição:** Centro Universitário de Patos de Minas (UNIPAM)
 * **Integrante:** João Lucas Fernandes
 * **Professor:** Eric Ferreira Schmiele
 * **Disciplina:** Desenvolvimento de Sistemas de Informação Avançado I
